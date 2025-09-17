@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: encurtador-url
+  datasource:
+    url: jdbc:postgresql://host.docker.internal:5432/encurtador-db
+    username: postgres
+    password: 1475963
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  data:
+    redis:
+      host: host.docker.internal
+      port: 6379
+  cache:
+    redis:
+      time-to-live: 1h
+
+app:
+  base-url: http://localhost:8080/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  info:
+    git:
+      mode: full
+    build:
+      enabled: true
+    env:
+      enabled: true
